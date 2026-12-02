@@ -494,3 +494,37 @@
                      (tr [:email-templates :instructions-footer :link-text])]]]
 
                   (html-divider-border nil)]))
+
+(def system-permanent-shutdown-notice-subject
+  "Finap palvelu muuttuu / Ändringar i finap-tjänsten")
+
+(defn system-permanent-shutdown-notice
+  "One-off bilingual (fi/sv) notice about the permanent shutdown of the service. Sent to all users."
+  [title]
+  (html-template title {:show-email-settings? false}
+    [:div {:style "max-width: 800px; text-align: left;"}
+     [:br]
+     [:h1 {:class "headerText1"
+           :style "font-family:Public Sans,helvetica neue,arial,sans-serif; font-size:1.5rem; font-weight:700;"}
+      "Finap palvelu muuttuu"]
+     [:p "Hei,"]
+     [:br]
+     [:p "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."]
+     [:p "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."]
+     [:br]
+     [:p "Terveisin,"]
+     [:p "Fintraffic / NAP"]
+     [:br]
+     (html-divider-border "100%")
+     [:h1 {:class "headerText1"
+           :style "font-family:Public Sans,helvetica neue,arial,sans-serif; font-size:1.5rem; font-weight:700;"}
+      "Ändringar i finap-tjänsten"]
+     [:p "Hej,"]
+     [:br]
+     [:p "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."]
+     [:p "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."]
+     [:br]
+     [:p "Med vänliga hälsningar,"]
+     [:p "Fintraffic / NAP"]
+     [:br]
+     (html-divider-border "100%")]))
