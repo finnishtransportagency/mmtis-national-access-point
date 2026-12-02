@@ -686,17 +686,34 @@
                  (if ok? failed (inc failed))))))))
 
 (defn- system-permanent-shutdown-notice-response
-  "Send the notice to `test-recipient` only, or to all users when not given. Sending runs in background."
-  [db email test-recipient]
+  "Resolve the test recipient or all active users. In dry-run mode, report the count without sending."
+  [db email test-recipient dry-run?]
   (let [recipients (if (str/blank? test-recipient)
                      (mapv :email (fetch-system-permanent-shutdown-recipients db))
-                     [(str/trim test-recipient)])]
-    (log/info "System permanent shutdown notice requested. Test send:" (not (str/blank? test-recipient))
+                     [(str/trim test-recipient)])
+        mode (cond
+               dry-run? :dry-run
+               (not (str/blank? test-recipient)) :test
+               :else :bulk)]
+    (log/info "System permanent shutdown notice requested. Mode:" mode
               "Recipient count:" (count recipients))
-    (future
-      (localization/with-language "fi"
-        (send-system-permanent-shutdown-notice! email recipients)))
-    (http/transit-response {:recipient-count (count recipients)} 200)))
+    (when-not dry-run?
+      (future
+        (localization/with-language "fi"
+          (send-system-permanent-shutdown-notice! email recipients))))
+    (http/transit-response {:mode mode
+                            :recipient-count (count recipients)
+                            :sending? (not dry-run?)}
+                           200)))
+
+(defn- parse-dry-run
+  "Parse an optional query parameter safely. Invalid values must not fall through to a real send."
+  [value]
+  (case (some-> value str/trim str/lower-case)
+    nil false
+    "false" false
+    "true" true
+    ::invalid))
 
 ;; Ensure that defonce was the reason for the wrong date
 (defonce cached-timezone (DateTimeZone/forID "Europe/Helsinki"))
@@ -892,10 +909,21 @@
           (send-pre-notice-email-response db config)))
 
     ;; DPO-5272: One-off notice to all users about the permanent system shutdown.
-    ;; Optional query param test-recipient sends the notice only to that address.
+    ;; Optional query params: test-recipient limits the send and dry-run=true sends nothing.
     (POST "/admin/system-permanent-shutdown-notice" req
       (or (authorization-fail-response (get-in req [:user :user]))
-          (system-permanent-shutdown-notice-response db email (get-in req [:params "test-recipient"]))))
+          (let [params (:params req)
+                test-recipient (get params "test-recipient")
+                dry-run? (parse-dry-run (get params "dry-run"))]
+            (cond
+              (= ::invalid dry-run?)
+              (http/transit-response {:error "dry-run must be true or false"} 400)
+
+              (and (contains? params "test-recipient") (str/blank? test-recipient))
+              (http/transit-response {:error "test-recipient must not be blank"} 400)
+
+              :else
+              (system-permanent-shutdown-notice-response db email test-recipient dry-run?)))))
 
     (GET "/admin/service-gtfs-packages/:service-id" {{:keys [service-id]}
                                          :params
