@@ -287,11 +287,21 @@ SELECT ts.published, ts.name as "service-name",
  ORDER BY c.created DESC;
 
 -- name: fetch-system-permanent-shutdown-recipients
--- DPO-5272 All active users with an email address, one row per unique address.
 SELECT DISTINCT lower(trim(u.email)) AS email
-  FROM "user" u
- WHERE u.state = 'active'
-   AND u.email IS NOT NULL
-   AND trim(u.email) <> ''
- ORDER BY 1;
+FROM "user" u
+WHERE u.state = 'active'
+  AND u.email IS NOT NULL
+  AND trim(u.email) <> ''
+  AND EXISTS (
+    SELECT 1
+    FROM "member" m
+             JOIN "group" g
+                  ON g.id = m.group_id
+    WHERE m.table_name = 'user'
+      AND m.table_id = u.id
+      AND m.state = 'active'
+      AND g.state = 'active'
+      AND g.is_organization = TRUE
+)
+ORDER BY 1;
 
