@@ -509,9 +509,12 @@
       "Hyvä Finapin käyttäjä"]
      [:p "Liikkumispalvelukatalogin, kuten Finap.fi-palvelu nykyisin tunnetaan, käyttö lakkaa tammikuun 2027 aikana. Kirjautuminen Liikkumispalvelukatalogiin estetään 14.12.2026, jonka jälkeen tiedontoimittajat eivät pääse tekemään palveluun enää muutoksia tai päivityksiä. Kansallisen yhteyspisteen tietojulkaisut, sisältäen myös liikennepalvelut, siirtyvät uuteen palveluun, joka toimii yhtenä julkaisukanavana kaikille lakisääteisille (ITS-direktiivi) liikenteen tiedoille."]
      [:br]
-     [:p "Uusi palvelu aloittaa tammikuussa osoitteessa "
-      [:a {:href "https://www.finap.fi/" :target "_blank"} "https://www.finap.fi/"]
-      ", joten tutun verkkosivun kautta pääsee jatkossakin ylläpitämään tietoja ja ennen kaikkea julkaisemaan omia matkatietorajapintojaan. Organisaatioiden tietojen tai rajapintojen julkaisussa ei tapahdu suuria periaatteellisia muutoksia, mutta aiempaa selkeämmin julkaisut on ensisijaisesti tehtävä lainsäädännön mukaisilla rajapinnoilla. Näihin vaatimuksiin pääsee käsiksi Fintrafficin Finap-sivuston ja Fintrafficin aiheeseen keskittyvien sivujen kautta."]
+      [:p "Uusi palvelu aloittaa tammikuussa osoitteessa "
+       [:a {:href "https://www.finap.fi/" :target "_blank"} "https://www.finap.fi/"]
+       ", joten tutun verkkosivun kautta pääsee jatkossakin ylläpitämään tietoja ja ennen kaikkea julkaisemaan omia matkatietorajapintojaan. Organisaatioiden tietojen tai rajapintojen julkaisussa ei tapahdu suuria periaatteellisia muutoksia, mutta aiempaa selkeämmin julkaisut on ensisijaisesti tehtävä lainsäädännön mukaisilla rajapinnoilla. Näihin vaatimuksiin pääsee käsiksi Fintrafficin Finap-sivuston ja Fintrafficin "
+       [:a {:href "https://www.fintraffic.fi/fi/digitaalisetpalvelut/liikennejarjestelman-digitaaliset-tietopalvelut"
+            :target "_blank"}
+        "aiheeseen keskittyvien sivujen"] " kautta."]
      [:br]
      [:p "Uusi yhden kansallisen yhteyspisteen malli ja taustalla oleva lainsäädäntö tuovat yhden keskeisen muutoksen nykyisille Finapin käyttäjille. Toiminimiyritykset eivät jatkossa ole enää tietovelvoitteiden piirissä, joten esimerkiksi tuhansien toiminimitaksien ei tarvitse enää ylläpitää tietojaan kansallisessa yhteyspisteessä. Muutoin tietovelvoitteet ja tietorajapintojen julkaisuvelvoitteet säilyvät."]
      [:br]
