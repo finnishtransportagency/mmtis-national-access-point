@@ -285,3 +285,23 @@ SELECT ts.published, ts.name as "service-name",
  WHERE
        c."transport-service-id" = ts.id
  ORDER BY c.created DESC;
+
+-- name: fetch-system-permanent-shutdown-recipients
+SELECT DISTINCT lower(trim(u.email)) AS email
+FROM "user" u
+WHERE u.state = 'active'
+  AND u.email IS NOT NULL
+  AND trim(u.email) <> ''
+  AND EXISTS (
+    SELECT 1
+    FROM "member" m
+             JOIN "group" g
+                  ON g.id = m.group_id
+    WHERE m.table_name = 'user'
+      AND m.table_id = u.id
+      AND m.state = 'active'
+      AND g.state = 'active'
+      AND g.is_organization = TRUE
+)
+ORDER BY 1;
+

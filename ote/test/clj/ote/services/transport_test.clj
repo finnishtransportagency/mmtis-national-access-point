@@ -29,7 +29,7 @@
 (t/use-fixtures :each
                 (system-fixture
                   :admin (component/using (admin/->Admin enabled-features)
-                                          [:http :db])
+                                          [:http :db :email])
                   :transport (component/using
                                (transport-service/->TransportService
                                  enabled-features)

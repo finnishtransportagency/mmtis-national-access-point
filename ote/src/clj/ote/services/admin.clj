@@ -22,7 +22,7 @@
             [ote.db.transport-operator :as t-operator]
             [ote.db.transport-service :as t-service]
             [ote.email :as email]
-            [ote.localization :refer [tr]]
+            [ote.localization :refer [tr] :as localization]
             [ote.nap.users :as nap-users]
             [ote.services.operators :as operators]
             [ote.services.transport :as transport]
@@ -35,6 +35,7 @@
             [ote.util.csv :as csv-util]
             [ote.util.db :as db-util]
             [ote.util.email-template :as email-template]
+            [ote.util.throttle :refer [with-throttle-ms]]
             [specql.core :refer [fetch upsert!] :as specql]
             [specql.op :as op]
             [taoensso.timbre :as log]
@@ -52,7 +53,8 @@
          fetch-service-business-ids fetch-operator-business-ids monthly-producer-types-and-counts
          monthly-registered-companies tertile-registered-companies operator-type-distribution fetch-all-emails
          fetch-operators-no-services fetch-operators-brokerage fetch-all-operators fetch-operators-with-sub-contractors
-         fetch-operators-unpublished-services fetch-operators-with-payment-services search-vaco-status-packages)
+         fetch-operators-unpublished-services fetch-operators-with-payment-services search-vaco-status-packages
+         fetch-system-permanent-shutdown-recipients)
 
 (def netex-column-keys
   {:netex-conversion-id ::netex/id
@@ -657,6 +659,62 @@
   (pn/send-pre-notice-emails! db (:email config) (pn/pre-notice-recipient-emails (:pre-notices config)))
   (http/transit-response nil 200))
 
+(defn- send-system-permanent-shutdown-notice!
+  "DPO-5272: Send the system permanent shutdown notice to given recipients one by one.
+  Throttled to stay under the SES rate limit (14 emails/second)."
+  [email recipients]
+  (let [content (str email-template/html-header
+                     (html (email-template/system-permanent-shutdown-notice email-template/system-permanent-shutdown-notice-subject)))
+        total (count recipients)]
+    (log/info "System permanent shutdown notice: starting to send to" total "recipients")
+    (loop [[to & more] recipients
+           sent 0
+           failed 0]
+      (if-not to
+        (log/info "System permanent shutdown notice: done. Sent:" sent "Failed:" failed "Total:" total)
+        (let [ok? (with-throttle-ms 200
+                    (try
+                      (email/send! email {:to to
+                                          :subject email-template/system-permanent-shutdown-notice-subject
+                                          :body [{:type "text/html;charset=utf-8" :content content}]})
+                      true
+                      (catch Exception e
+                        (log/error e "System permanent shutdown notice: sending failed to" to)
+                        false)))]
+          (recur more
+                 (if ok? (inc sent) sent)
+                 (if ok? failed (inc failed))))))))
+
+(defn- system-permanent-shutdown-notice-response
+  "Resolve the test recipient or all active users. In dry-run mode, report the count without sending."
+  [db email test-recipient dry-run?]
+  (let [recipients (if (str/blank? test-recipient)
+                     (mapv :email (fetch-system-permanent-shutdown-recipients db))
+                     [(str/trim test-recipient)])
+        mode (cond
+               dry-run? :dry-run
+               (not (str/blank? test-recipient)) :test
+               :else :bulk)]
+    (log/info "System permanent shutdown notice requested. Mode:" mode
+              "Recipient count:" (count recipients))
+    (when-not dry-run?
+      (future
+        (localization/with-language "fi"
+          (send-system-permanent-shutdown-notice! email recipients))))
+    (http/transit-response {:mode mode
+                            :recipient-count (count recipients)
+                            :sending? (not dry-run?)}
+                           200)))
+
+(defn- parse-dry-run
+  "Parse an optional query parameter safely. Invalid values must not fall through to a real send."
+  [value]
+  (case (some-> value str/trim str/lower-case)
+    nil false
+    "false" false
+    "true" true
+    ::invalid))
+
 ;; Ensure that defonce was the reason for the wrong date
 (defonce cached-timezone (DateTimeZone/forID "Europe/Helsinki"))
 
@@ -732,7 +790,7 @@
   [db authority-group-id]
   (ote.services.transport-operator/operator-users-response db authority-group-id))
 
-(defn- admin-routes [db config]
+(defn- admin-routes [db email config]
   (routes
 
     (GET "/admin/user" req
@@ -850,6 +908,23 @@
       (or (authorization-fail-response (get-in req [:user :user]))
           (send-pre-notice-email-response db config)))
 
+    ;; DPO-5272: One-off notice to all users about the permanent system shutdown.
+    ;; Optional query params: test-recipient limits the send and dry-run=true sends nothing.
+    (POST "/admin/system-permanent-shutdown-notice" req
+      (or (authorization-fail-response (get-in req [:user :user]))
+          (let [params (:params req)
+                test-recipient (get params "test-recipient")
+                dry-run? (parse-dry-run (get params "dry-run"))]
+            (cond
+              (= ::invalid dry-run?)
+              (http/transit-response {:error "dry-run must be true or false"} 400)
+
+              (and (contains? params "test-recipient") (str/blank? test-recipient))
+              (http/transit-response {:error "test-recipient must not be blank"} 400)
+
+              :else
+              (system-permanent-shutdown-notice-response db email test-recipient dry-run?)))))
+
     (GET "/admin/service-gtfs-packages/:service-id" {{:keys [service-id]}
                                          :params
                                          user :user}
@@ -934,9 +1009,9 @@
 
 (defrecord Admin [config]
   component/Lifecycle
-  (start [{db :db http :http :as this}]
+  (start [{db :db http :http email :email :as this}]
     (assoc this ::stop
-                (http/publish! http (admin-routes db config))))
+                (http/publish! http (admin-routes db email config))))
 
   (stop [{stop ::stop :as this}]
     (stop)
