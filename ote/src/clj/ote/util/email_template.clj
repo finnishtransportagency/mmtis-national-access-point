@@ -507,7 +507,7 @@
      [:h1 {:class "headerText1"
            :style "font-family:Public Sans,helvetica neue,arial,sans-serif; font-size:1.5rem; font-weight:700;"}
       "Hyvä Finapin käyttäjä"]
-     [:p "Liikkumispalvelukatalogin, kuten Finap.fi-palvelu nykyisin tunnetaan, käyttö lakkaa tammikuun 2027 aikana. Kirjautuminen Liikkumispalvelukatalogiin estetään 14.12.2026, jonka jälkeen tiedontoimittajat eivät pääse tekemään palveluun enää muutoksia tai päivityksiä. Kansallisen yhteyspisteen tietojulkaisut, sisältäen myös liikennepalvelut, siirtyvät uuteen palveluun, joka toimii yhtenä julkaisukanavana kaikille lakisääteisille (ITS-direktiivi) liikenteen tiedoille."]
+     [:p "Liikkumispalvelukatalogin, kuten Finap.fi-palvelu nykyisin tunnetaan, käyttö lakkaa tammikuun 2027 aikana. Kirjautuminen Liikkumispalvelukatalogiin estetään 14.12.2026, jonka jälkeen tiedontoimittajat eivät pääse tekemään palveluun enää muutoksia tai päivityksiä. Kansallisen yhteyspisteen, sisältäen myös liikennepalvelut, tietojulkaisut siirtyvät uuteen palveluun, joka toimii yhtenä julkaisukanavana kaikille lakisääteisille (ITS-direktiivi) liikenteen tiedoille."]
      [:br]
       [:p "Uusi palvelu aloittaa tammikuussa osoitteessa "
        [:a {:href "https://www.finap.fi/" :target "_blank"} "https://www.finap.fi/"]
@@ -525,7 +525,11 @@
       " kautta. Sivuston kautta pääsee myös Liikkumispalvelukatalogiin, jonka suora linkki muutoksen aikana ennen palvelun alasajoa on "
       [:a {:href "https://finap.fi/mmtis/#/" :target "_blank"} "https://finap.fi/mmtis/#/"] "."]
      [:br]
-     [:p "Valvovan viranomaisen Traficomin verkkosivuilta pääsee tutustumaan ITS-direktiivin ja kotimaisen lainsäädännön kokonaisuuteen sekä liikenteen toimijoiden lakisääteisiin velvoitteisiin."]
+     [:p "Valvovan viranomaisen "
+      [:a {:href "https://www.traficom.fi/fi/liikennejarjestelma/liikennejarjestelman-tietopalvelut-ja-rajapintavelvoitteet/liikennejarjestelman-digitaaliset-tietopalvelut"
+           :target "_blank"}
+       "Traficomin verkkosivuilta"]
+      " pääsee tutustumaan ITS-direktiivin ja kotimaisen lainsäädännön kokonaisuuteen sekä liikenteen toimijoiden lakisääteisiin velvoitteisiin."]
      [:br]
      [:p "Yhteydenottokanava: Sähköpostiosoite " [:a {:href "mailto:nap@fintraffic.fi"} "nap@fintraffic.fi"] " palvelee myös jatkossa."]
      [:p "Uutiskirje: Jos haluat pysyä ajan tasalla viimeisimmistä uutisista, voit tilata Liikenteen datapalveluiden uutiskirjeen " [:a {:href "https://sidosryhmayhteistyo.fintraffic.fi/" :target "_blank"} "täältä"] "."]
