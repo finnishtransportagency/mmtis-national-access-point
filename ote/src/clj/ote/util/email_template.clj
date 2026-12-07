@@ -507,16 +507,21 @@
      [:h1 {:class "headerText1"
            :style "font-family:Public Sans,helvetica neue,arial,sans-serif; font-size:1.5rem; font-weight:700;"}
       "Hyvä Finapin käyttäjä"]
-     [:p "Liikkumispalvelukatalogin, kuten Finap.fi-palvelu nykyisin tunnetaan, käyttö lakkaa tammikuun 2027 aikana. Kirjautuminen Liikkumispalvelukatalogiin estetään 14.12.2026, jonka jälkeen tiedontoimittajat eivät pääse tekemään palveluun enää muutoksia tai päivityksiä. Kansallisen yhteyspisteen, sisältäen myös liikennepalvelut, tietojulkaisut siirtyvät uuteen palveluun, joka toimii yhtenä julkaisukanavana kaikille lakisääteisille (ITS-direktiivi) liikenteen tiedoille."]
      [:br]
-      [:p "Uusi palvelu aloittaa tammikuussa osoitteessa "
-       [:a {:href "https://www.finap.fi/" :target "_blank"} "https://www.finap.fi/"]
-       ", joten tutun verkkosivun kautta pääsee jatkossakin ylläpitämään tietoja ja ennen kaikkea julkaisemaan omia matkatietorajapintojaan. Organisaatioiden tietojen tai rajapintojen julkaisussa ei tapahdu suuria periaatteellisia muutoksia, mutta aiempaa selkeämmin julkaisut on ensisijaisesti tehtävä lainsäädännön mukaisilla rajapinnoilla. Näihin vaatimuksiin pääsee käsiksi Fintrafficin Finap-sivuston ja Fintrafficin "
-       [:a {:href "https://www.fintraffic.fi/fi/digitaalisetpalvelut/liikennejarjestelman-digitaaliset-tietopalvelut"
-            :target "_blank"}
-        "aiheeseen keskittyvien sivujen"] " kautta."]
+     [:p "Liikennetiedon kansallinen yhteyspiste "
+      [:a {:href "https://www.finap.fi" :target "_blank"} "www.finap.fi"]
+      " kehittyy. Kansallisen yhteyspisteen, sisältäen myös liikennepalvelut, tietojulkaisut siirtyvät uuteen palveluun, joka toimii julkaisukanavana kaikille lakisääteisille (ITS Direktiivi) liikenteen tiedoille."]
      [:br]
-     [:p "Uusi yhden kansallisen yhteyspisteen malli ja taustalla oleva lainsäädäntö tuovat yhden keskeisen muutoksen nykyisille Finapin käyttäjille. Toiminimiyritykset eivät jatkossa ole enää tietovelvoitteiden piirissä, joten esimerkiksi tuhansien toiminimitaksien ei tarvitse enää ylläpitää tietojaan kansallisessa yhteyspisteessä. Muutoin tietovelvoitteet ja tietorajapintojen julkaisuvelvoitteet säilyvät."]
+     [:p "Liikkumispalvelukatalogin, kuten Finap.fi palvelu nykyisin tunnetaan, käyttö ja toiminnot siirtyvät uuteen EU-standardeja noudattavaan katalogiin samassa tutussa osoitteessa finap.fi. Kirjautuminen Liikkumispalvelukatalogiin estetään 14.12.2026, jonka jälkeen tiedontoimittajat eivät pääse tekemään palveluun enää muutoksia eikä päivityksiä."]
+     [:br]
+     [:p "Uusi palvelu aloittaa tammikuussa 2027 osoitteessa "
+      [:a {:href "https://www.finap.fi/" :target "_blank"} "https://www.finap.fi/"]
+      ", joten tutun verkkosivun kautta pääsee jatkossakin ylläpitämään tietoja ja ennen kaikkea julkaisemaan omia matkatietorajapintojaan. Organisaatioiden tietojen tai rajapintojen julkaisussa ei tapahdu suuria periaatteellisia muutoksia, mutta aiempaa selkeämmin julkaisut on ensisijaisesti tehtävä lainsäädännön mukaisilla rajapinnoilla. Näihin vaatimuksiin pääsee käsiksi Fintrafficin Finap-sivuston ja Fintrafficin "
+      [:a {:href "https://www.fintraffic.fi/fi/digitaalisetpalvelut/liikennejarjestelman-digitaaliset-tietopalvelut"
+           :target "_blank"}
+       "aiheeseen keskittyvien sivujen"] " kautta."]
+     [:br]
+     [:p "Uusi yhden Kansallisen yhteyspisteen malli ja taustalla oleva lainsäädäntö tuo yhden keskeisen muutoksen nykyisiin Finapin käyttäjiin. Toiminimiyritykset eivät jatkossa ole enää tietovelvoitteiden piirissä, joten esimerkiksi tuhansien toiminimitaksien ei tarvitse enää ylläpitää tietojaan kansallisessa yhteyspisteessä. Muutoin tietovelvoitteet ja tietorajapintojen julkaisuvelvoitteet säilyvät."]
      [:br]
      [:p "Huomiota kannattaa kiinnittää erityisesti siihen, että uuteen Finapiin julkaistavien matkarajapintojen tulee ensisijaisesti olla MMTIS-regulaation mukaisia. Tällöin puhutaan hieman toimialueesta riippuen sellaisista standardeista kuin NeTEx ja SIRI (joukkoliikenne, taksit ja muut yhteiskäyttöpalvelut), IATA (lentoliikenne) ja Datex2 (pysäköintipalvelut, lukuun ottamatta joukkoliikenteen liityntäpysäköintiä). Myös aiheeseen liittyviä muita ja rinnakkaisia rajapintoja voi katalogissa jatkossakin julkaista, ja tähän kannustetaan."]
      [:br]
@@ -532,6 +537,7 @@
       " pääsee tutustumaan ITS-direktiivin ja kotimaisen lainsäädännön kokonaisuuteen sekä liikenteen toimijoiden lakisääteisiin velvoitteisiin."]
      [:br]
      [:p "Yhteydenottokanava: Sähköpostiosoite " [:a {:href "mailto:nap@fintraffic.fi"} "nap@fintraffic.fi"] " palvelee myös jatkossa."]
+     [:br]
      [:p "Uutiskirje: Jos haluat pysyä ajan tasalla viimeisimmistä uutisista, voit tilata Liikenteen datapalveluiden uutiskirjeen " [:a {:href "https://sidosryhmayhteistyo.fintraffic.fi/" :target "_blank"} "täältä"] "."]
      [:br]
      [:p "Ystävällisin terveisin,"]
@@ -541,6 +547,11 @@
      [:h1 {:class "headerText1"
            :style "font-family:Public Sans,helvetica neue,arial,sans-serif; font-size:1.5rem; font-weight:700;"}
       "Bästa Finap-användare"]
+     [:br]
+     [:p "Den nationella åtkomstpunkten för trafikdata, "
+      [:a {:href "https://www.finap.fi" :target "_blank"} "www.finap.fi"]
+      ", utvecklas vidare. Datapubliceringarna i den nationella åtkomstpunkten, inklusive uppgifter om mobilitetstjänster, flyttas till en ny tjänst som fungerar som publiceringskanal för alla trafikdata som enligt lag ska publiceras i enlighet med ITS-direktivet."]
+     [:br]
      [:p "Användningen av Mobilitetstjänstkatalogen (Liikkumispalvelukatalogi), som tjänsten Finap.fi för närvarande kallas, upphör under januari 2027. Inloggningen till Mobilitetstjänstkatalogen blockeras den 14 december 2026, varefter dataleverantörer inte längre kan göra ändringar eller uppdateringar i tjänsten. Den nationella åtkomstpunktens datapubliceringar, inklusive trafiktjänster, flyttas till en ny tjänst som fungerar som en gemensam publiceringskanal för all lagstadgad trafikinformation (ITS-direktivet)."]
      [:br]
      [:p "Den nya tjänsten öppnar i januari på adressen " [:a {:href "https://www.finap.fi/" :target "_blank"} "https://www.finap.fi/"] ", så via den bekanta webbplatsen kan du även i fortsättningen underhålla uppgifter och framför allt publicera egna reseinformationsgränssnitt. Det sker inga större principiella förändringar i publiceringen av organisationernas uppgifter eller gränssnitt, men publiceringarna ska tydligare än tidigare i första hand göras med lagstadgade gränssnitt. Dessa krav finns tillgängliga via Fintraffics Finap-webbplats eller Fintraffics temasidor."]
@@ -554,6 +565,7 @@
      [:p "På tillsynsmyndigheten Traficoms webbplats kan du bekanta dig med helheten kring ITS-direktivet och den nationella lagstiftningen samt trafikaktörernas lagstadgade skyldigheter."]
      [:br]
      [:p "Kontaktkanal: E-postadressen " [:a {:href "mailto:nap@fintraffic.fi"} "nap@fintraffic.fi"] " betjänar även i fortsättningen."]
+     [:br]
      [:p "Nyhetsbrev: Om du vill hålla dig uppdaterad om de senaste nyheterna kan du prenumerera på Trafikdatatjänsternas nyhetsbrev " [:a {:href "https://sidosryhmayhteistyo.fintraffic.fi/" :target "_blank"} "här"] "."]
      [:br]
      [:p "Med vänliga hälsningar,"]
