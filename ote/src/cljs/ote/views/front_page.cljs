@@ -149,20 +149,7 @@
        [icons/train style-front-page/lower-section-font-icon]
        [:h3 (stylefy/use-style style-front-page/lower-section-title) (tr [:front-page :title-transport-operator])]
        [:p (stylefy/use-style style-front-page/lower-section-text)
-        (tr [:front-page :column-transport-operator])]
-
-       [:div {:style {:padding-top "20px"}}
-        (if (not (user-logged-in? app))
-          [:a {:style {:text-decoration "none"}
-               :on-click #(do
-                            (.preventDefault %)
-                            (e! (fp/->ToggleRegistrationDialog)))}
-           [:button (stylefy/use-style style-front-page/front-page-button)
-            [:span [feather-icons/user-plus {:style {:height 23 :width 40 :padding-top 0 :color "#fff"}}]]
-            (tr [:buttons :register-to-service])]]
-          [:div (stylefy/use-style style-front-page/front-page-button-disabled)
-           [:span [feather-icons/user-plus {:style {:height 23 :width 40 :padding-top 0 :color "#fff"}}]]
-           (tr [:buttons :register-to-service])])]]]
+        (tr [:front-page :column-transport-operator])]]]
 
      [:div.col-md-6 (stylefy/use-style style-front-page/media-transport-service)
       [:div (stylefy/use-style style-front-page/lower-section-data-container)

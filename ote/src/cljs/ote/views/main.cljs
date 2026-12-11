@@ -32,7 +32,6 @@
             [ote.views.pre-notices.listing :as pre-notices-listing]
             [ote.views.transit-visualization.transit-visualization :as transit-visualization]
             [ote.views.transit-visualization.transit-changes :as transit-changes]
-            [ote.views.register :as register]
             [ote.views.admin.monitor :as monitor]
             [ote.views.error.error-landing :as error-landing]))
 
@@ -106,7 +105,6 @@
                   :login [login/login e! (:login app)]
                   :error-landing [error-landing/error-landing-vw app]
                   :reset-password [login/reset-password e! app]
-                  :register [register/register e! (:params app) (:register app) (:user app)]
                   :user [user/user e! (:user app)]
                   :user-edit [user-edit/edit-user e! app]
                   :front-page [fp/front-page e! app]
