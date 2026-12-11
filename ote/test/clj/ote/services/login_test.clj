@@ -92,10 +92,12 @@
             (let [new-pw-hash (pw-hash)]
               (is (not= old-pw-hash new-pw-hash) "password was changed")))))
 
-      (testing "Login with new password"
-        (let [login-response (http-post "login" {:email "user.userson@example.com"
-                                                 :password new-password})]
-          (is (:success? (:transit login-response))))))))
+      (testing "Login with new password is disabled for non-admin users"
+        (is (= 403 (try
+                     (http-post "login" {:email "user.userson@example.com"
+                                         :password new-password})
+                     (catch clojure.lang.ExceptionInfo e
+                       (:status (ex-data e))))))))))
 
 (deftest password-reset-for-invalid-code
 
