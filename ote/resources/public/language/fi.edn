@@ -1228,7 +1228,8 @@ Voit myös piirtää toimialueen tai toimipisteen kartan piirtotyökalujen avull
   :forgot-password-help "Ei ongelmaa, käytä salasanan uudelleenasetuksen lomaketta."
   :forgot-password-button "Aseta salasana uudelleen"
 
-  :error {:login-error "Kirjautumistiedoissa virhe. Tarkista tiedot ja kokeile uudestaan."
+  :error {:login-disabled "Kirjautuminen on poistettu käytöstä."
+          :login-error "Kirjautuminen on poistettu käytöstä."
           :no-such-user "Tuntematon käyttäjä"
           :incorrect-password "Väärä salasana"
           :unconfirmed-email "Kirjautuminen epäonnistui, koska sähköpostia ei ole todennettu. Jos et ole saanut todennusviestiä rekisteröinnin yhteydessä, voit lähettää sen uudelleen."}
