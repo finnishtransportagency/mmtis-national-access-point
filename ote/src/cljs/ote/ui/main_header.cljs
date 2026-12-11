@@ -300,12 +300,7 @@
                                                                       (e! (login/->Logout))))}])
       ; reagent version in this project is so old that it doesn't support fragments ([:<>]) so have to do these three
       ; like so...
-      (when (and (not (user-logged-in? app))
-                 (flags/enabled? :ote-login))
-        [bottombar-simplelink e! app {:label              (tr [:common-texts :navigation-login])
-                                      :menu-click-handler #(e! (login/->ShowLoginPage))}])
-
-      (when-not (user-logged-in? app) [bottombar-spacer])
+      ;; Login button removed as the system is being retired; admins navigate to #/login manually
       (when-not (user-logged-in? app)
         [bottombar-simplelink e! app {:label              (tr [:common-texts :navigation-register])
                                       :menu-click-handler #(e! (fp-controller/->ToggleRegistrationDialog))}])

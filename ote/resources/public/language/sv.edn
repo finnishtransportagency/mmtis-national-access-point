@@ -1221,7 +1221,8 @@ Tjänsterna beskrivs var för sig på egen blankett. I exemplet fyller man i bå
   :forgot-password-help "Inga problem, använd vårt formulär för återskapande av lösenord för att återställa det."
   :forgot-password-button "Återställ ditt lösenord"
 
-  :error {:login-error "Kirjautumistiedoissa virhe. Tarkista tiedot ja kokeile uudestaan."
+  :error {:login-disabled "Inloggningen är avstängd."
+          :login-error "Inloggningen är avstängd."
           :no-such-user "Okänd konto"
           :incorrect-password "Fel lösenord"
           :unconfirmed-email "Inloggningen misslyckades eftersom e-postadress inte har verifierats. Om du inte har fått något verifieringsmeddelande i samband med registreringen kan du skicka det på nytt."}

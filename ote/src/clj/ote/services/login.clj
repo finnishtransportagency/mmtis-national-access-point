@@ -42,7 +42,15 @@
   (if-let [login-info (first (fetch-login-info db {:email email}))]
     (if (hashers/check password
           (encrypt/passlib->buddy (:password login-info)))
-      (if (:email-confirmed? login-info)                    ;;If email not confirmed send proper error
+      (cond
+        ;; System is being retired, only admins may log in
+        (not (:admin? login-info))
+        (http/transit-response {:error :login-disabled} 403)
+
+        (not (:email-confirmed? login-info))
+        (http/transit-response {:error :unconfirmed-email} 401) ;; This could be 403 instead
+
+        :else
         ;; User was found and password is correct, return user info
         (with-auth-tkt
           (http/transit-response
@@ -56,9 +64,7 @@
              :timestamp        (java.util.Date.)
              :user-id          (:id login-info)
              :user-data        ""})
-          (:domain auth-tkt-config))
-
-        (http/transit-response {:error :unconfirmed-email} 401)) ;; This could be 403 instead
+          (:domain auth-tkt-config)))
       ;; Login shall indicate error in a general way and not reveal which credential was invalid
       (http/transit-response {:error :login-error} 400))
     (http/transit-response {:error :login-error} 400)))

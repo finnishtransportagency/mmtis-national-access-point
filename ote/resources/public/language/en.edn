@@ -1218,7 +1218,8 @@ You can also draw the operating area or point to the map with drawing tools. You
   :forgot-password-help "No problem, use the password reset form."
   :forgot-password-button "Reset password"
 
-  :error {:login-error "Invalid credentials, please verify them and retry."
+  :error {:login-disabled "Login is disabled."
+          :login-error "Login is disabled."
           :no-such-user "Unknown user"
           :incorrect-password "Incorrect password"
           :unconfirmed-email "Login failed because the email address has not been verified. If you did not receive a verification email when you registered with the service, you can request a new verification email."}

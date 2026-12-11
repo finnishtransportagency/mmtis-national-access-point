@@ -13,7 +13,8 @@
             [ote.ui.common :refer [linkify] :as common-ui]
             [ote.db.user :as user]
             [clojure.string :as str]
-            [ote.ui.notification :as notification]))
+            [ote.ui.notification :as notification]
+            [ote.views.front-page :as front-page]))
 
 
 (defn login-form [e! {:keys [credentials failed? error in-progress?] :as login}]
@@ -49,7 +50,7 @@
                                      [:p {:style {:margin-top 0}}
                                       (tr [:login :error error])]
                                      [linkify "#/confirm-email/resend-token" (tr [:common-texts :send-new-message])]]]
-     (#{:login-error} error) [notification/notification {:type :error}
+     (#{:login-error :login-disabled} error) [notification/notification {:type :error}
                               (tr [:login :error error])])])
 
 (defn login-action-cards [e!]
@@ -69,6 +70,7 @@
 
 (defn login [e! {:keys [credentials failed? error in-progress?] :as login}]
   [:div.col-xs-12.col-md-6
+   [front-page/finap-discontinued-message]
    [login-form e! login]
    [login-error error]
    [login-action-cards e!]])
