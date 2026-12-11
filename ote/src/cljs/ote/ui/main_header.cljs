@@ -300,10 +300,8 @@
                                                                       (e! (login/->Logout))))}])
       ; reagent version in this project is so old that it doesn't support fragments ([:<>]) so have to do these three
       ; like so...
+
       ;; Login button removed as the system is being retired; admins navigate to #/login manually
-      (when-not (user-logged-in? app)
-        [bottombar-simplelink e! app {:label              (tr [:common-texts :navigation-register])
-                                      :menu-click-handler #(e! (fp-controller/->ToggleRegistrationDialog))}])
 
       [bottombar-spacer]
 

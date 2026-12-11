@@ -58,10 +58,6 @@
                  :padding "1rem 0.5rem 1.5rem 1rem"
                  :background-color "#f5f5f5"}}
    [:div
-    [:h3 {:style {:margin-top "0.5rem"}} (tr [:login :no-account?])]
-    [linkify "#/register" (tr [:login :no-account-button])]]
-
-   [:div {:style {:margin-top "2rem"}}
     [:h3 (tr [:login :forgot-password?])]
     [linkify "#" (tr [:login :forgot-password-button])
      {:on-click #(do

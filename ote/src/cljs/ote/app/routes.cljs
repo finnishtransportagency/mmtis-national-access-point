@@ -20,8 +20,6 @@
     ["/error-landing" :error-landing]
     ["/login" :login]
     ["/reset-password" :reset-password]
-    ["/register" :register]
-    ["/register/:token" :register]
     ["/user" :user]
     ["/user/:id" :user-edit]
     ["/own-services" :own-services]
@@ -146,7 +144,7 @@
                      app (merge app navigation-data)
                      win-location (subs (.. js/window -location -hash) 1)
                      ;; Remove potentially sensitive arguments from analytics script reporting
-                     win-location (if-let [opt-out-page (#{:register :reset-password :confirm-email} (:page navigation-data))]
+                     win-location (if-let [opt-out-page (#{:reset-password :confirm-email} (:page navigation-data))]
                                     (str "/" (name opt-out-page))
                                     win-location)
                      not-authorized? (or (requires-authentication? app)

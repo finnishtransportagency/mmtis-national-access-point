@@ -250,19 +250,6 @@
    :app show?}
   (not show?))
 
-(define-event ToggleRegistrationDialog []
-  {}
-  (if (flags/enabled? :ote-register)
-    (do
-      (routes/navigate! :register)
-      app)
-    (-> app
-        (update :show-register-dialog? not)
-        (assoc-in [:login :navigate-to] {:page :own-services})
-        get-transport-operator-data)))
-
-
-
 (define-event UserResetRequested []
   {}
   (assoc app

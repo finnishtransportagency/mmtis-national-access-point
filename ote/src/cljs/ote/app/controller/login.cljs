@@ -162,19 +162,6 @@
   (process-event [_ app]
     (assoc app :flash-message (tr [:common-texts :server-error]))))
 
-(define-event UpdateRegistrationForm [form-data]
-  {:path [:register :form-data]}
-  (-> app
-      (merge form-data)
-      (update :name (fnil str/triml ""))
-      (update :email (fnil str/trim ""))
-      (update :username (fnil str/trim ""))))
-
-(define-event RegisterSuccess [response]
-  {}
-  (-> app
-    (assoc-in [:register :success?] true)))
-
 (define-event SaveUserSuccess [response]
   {}
   ;; If email is changed we can't login the user until the new email address is validated
@@ -184,21 +171,6 @@
       (assoc-in [:user :email] (:new-email response))
       (assoc-in [:user :form-data :current-password] ""))
     (login-navigate->page app response (tr [:common-texts :save-user-success]))))
-
-(define-event RegisterError [response]
-  {}
-  (user-edit/handle-user-save-error app :register (:response response)))
-
-(define-event Register [form-data]
-  {}
-  (let [token (get-in app [:params :token])
-        form-data (cond-> form-data
-                    true (assoc :language @localization/selected-language)
-                    (some? token) (assoc :token token))]
-    (comm/post! "register" form-data
-                {:on-success (tuck/send-async! ->RegisterSuccess)
-                 :on-failure (tuck/send-async! ->RegisterError)}))
-  app)
 
 (define-event UpdateUser [user]
   {:path [:user]}
@@ -267,34 +239,3 @@
               {:on-success (tuck/send-async! ->RequestPasswordResetResponse (:email app))
                :on-failure (tuck/send-async! ->ServerError)})
   app)
-
-(define-event ValiditySuccess [response]
-  {:path [:register]}
-  (-> app
-    (assoc-in [:token-info] response)))
-
-(define-event ValidityFailure [response]
-  {:path [:register]}
-  (-> app
-    (assoc-in [:token-info] :token-invalid)))
-
-(define-event CheckTokenValidity []
-  {}
-  (let [token (get-in app [:params :token])]
-    (if (some? token)
-      (do
-        (comm/post! "token/validate" {:token (get-in app [:params :token])}
-          {:on-success (tuck/send-async! ->ValiditySuccess)
-           :on-failure (tuck/send-async! ->ValidityFailure)})
-        (assoc-in app [:register :token-info :loading?] true))
-      app)))
-
-(defmethod routes/on-navigate-event :register [_]
-  (->CheckTokenValidity))
-
-(define-event LeaveUserRegister []
-  {}
-  (dissoc app :register))
-
-(defmethod routes/on-leave-event :register [_]
-  (->LeaveUserRegister))
